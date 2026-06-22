@@ -1,0 +1,817 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MusterFit - Ihre Praxis für Bewegung</title>
+    <meta name="description" content="Moderne Physiotherapie Praxis für Manuelle Therapie, Krankengymnastik und individuelle Betreuung.">
+    
+    <!-- ======================================================================= -->
+    <!-- ⚠ DSGVO INFO: -->
+    <!-- 1. ICONS: LOKAL INTEGRIERT (siehe Script unten) - ✅ KONFORM -->
+    <!-- 2. FONTS: SYSTEM-STANDARDS (keine Google Fonts) - ✅ KONFORM -->
+    <!-- 3. CSS: TAILWIND CDN (Für Live-Betrieb lokal empf.) - ⚠ EXTERN -->
+    <!-- ======================================================================= -->
+    
+    <!-- 2. TAILWIND CSS (Aktualisiert auf das offizielle CDN, damit es im Preview funktioniert) -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Tailwind Config für Custom Colors & System Fonts -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        sage: {
+                            50: '#f4f7f5',
+                            100: '#e3ebe6',
+                            200: '#c5d9ce',
+                            300: '#9dbfae',
+                            400: '#74a08b',
+                            500: '#54846e', // Primary Brand Color
+                            600: '#406856',
+                            700: '#355346',
+                            800: '#2d433a',
+                            900: '#263831',
+                        },
+                        sand: {
+                            50: '#fbfaf8',
+                            100: '#f5f2eb',
+                            200: '#ebe4d5',
+                        }
+                    },
+                    fontFamily: {
+                        // Verwendung von System-Standardschriftarten für maximale Performance & DSGVO-Konformität
+                        sans: ['ui-sans-serif', 'system-ui', '-apple-system', 'BlinkMacSystemFont', '"Segoe UI"', 'Roboto', '"Helvetica Neue"', 'Arial', 'sans-serif'],
+                        display: ['ui-sans-serif', 'system-ui', '-apple-system', 'BlinkMacSystemFont', '"Segoe UI"', 'Roboto', '"Helvetica Neue"', 'Arial', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        .glass-nav {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid rgba(0,0,0,0.05);
+        }
+        
+        .fade-in-up {
+            animation: fadeInUp 0.8s ease-out forwards;
+            opacity: 0;
+            transform: translateY(20px);
+        }
+
+        @keyframes fadeInUp {
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .delay-100 { animation-delay: 0.1s; }
+        .delay-200 { animation-delay: 0.2s; }
+        .delay-300 { animation-delay: 0.3s; }
+        
+        .page-content {
+            display: none;
+        }
+        .page-content.active {
+            display: block;
+        }
+    </style>
+</head>
+<body class="font-sans text-gray-600 bg-sand-50 antialiased selection:bg-sage-200 selection:text-sage-900 flex flex-col min-h-screen">
+
+    <!-- Navigation -->
+    <nav class="fixed w-full z-50 glass-nav transition-all duration-300" id="navbar">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-20">
+                <!-- Logo -->
+                <div class="flex-shrink-0 flex items-center gap-2 cursor-pointer lg:w-1/4" onclick="navigateTo('home')">
+                    <div class="bg-sage-500 text-white p-2 rounded-lg">
+                        <i data-lucide="activity" class="w-6 h-6"></i>
+                    </div>
+                    <span class="font-display font-bold text-xl text-sage-800 tracking-tight">Muster<span class="text-sage-500">Fit</span></span>
+                </div>
+
+                <!-- Desktop Menu -->
+                <div class="hidden md:flex flex-1 items-center justify-center space-x-10 lg:space-x-12">
+                    <div class="relative group py-2">
+                        <button onclick="navigateTo('leistungen-detail')" class="text-gray-600 group-hover:text-sage-600 text-lg font-bold transition-colors flex items-center gap-1">
+                            Leistungen <i data-lucide="chevron-down" class="w-5 h-5 transition-transform group-hover:rotate-180"></i>
+                        </button>
+                        <div class="absolute left-0 top-full mt-0 w-64 bg-white border border-gray-100 rounded-xl shadow-xl flex flex-col opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-200 z-50 overflow-hidden translate-y-2 group-hover:translate-y-0">
+                            <div class="p-2 space-y-1">
+                                <button onclick="navigateTo('leistungen-detail')" class="block w-full text-left px-4 py-3 text-base text-sage-700 bg-sage-50 font-bold rounded-lg hover:bg-sage-100 transition-colors">Alle Leistungen ansehen</button>
+                                <button onclick="navigateTo('leistungen-detail')" class="block w-full text-left px-4 py-2.5 text-base text-gray-600 hover:bg-sage-50 hover:text-sage-600 rounded-lg transition-colors">Manuelle Therapie</button>
+                                <button onclick="navigateTo('leistungen-detail')" class="block w-full text-left px-4 py-2.5 text-base text-gray-600 hover:bg-sage-50 hover:text-sage-600 rounded-lg transition-colors">Krankengymnastik</button>
+                                <button onclick="navigateTo('leistungen-detail')" class="block w-full text-left px-4 py-2.5 text-base text-gray-600 hover:bg-sage-50 hover:text-sage-600 rounded-lg transition-colors">Manuelle Lymphdrainage</button>
+                                <button onclick="navigateTo('leistungen-detail')" class="block w-full text-left px-4 py-2.5 text-base text-gray-600 hover:bg-sage-50 hover:text-sage-600 rounded-lg transition-colors">CMD-Therapie</button>
+                                <button onclick="navigateTo('leistungen-detail')" class="block w-full text-left px-4 py-2.5 text-base text-gray-600 hover:bg-sage-50 hover:text-sage-600 rounded-lg transition-colors">KG Neuro (Bobath/PNF)</button>
+                                <button onclick="navigateTo('leistungen-detail')" class="block w-full text-left px-4 py-2.5 text-base text-gray-600 hover:bg-sage-50 hover:text-sage-600 rounded-lg transition-colors">Massage & Wärmetherapie</button>
+                            </div>
+                        </div>
+                    </div>
+                    <button onclick="navigateTo('ueber-uns-detail')" class="text-gray-600 hover:text-sage-600 text-lg font-bold transition-colors">Über uns</button>
+                    <button onclick="navigateTo('home', 'kontakt')" class="text-gray-600 hover:text-sage-600 text-lg font-bold transition-colors">Kontakt</button>
+                    <button onclick="navigateTo('karriere')" class="text-gray-600 hover:text-sage-600 text-lg font-bold transition-colors">Karriere</button>
+                </div>
+                
+                <div class="hidden md:flex items-center justify-end lg:w-1/4">
+                    <button onclick="navigateTo('home', 'kontakt')" class="bg-sage-500 hover:bg-sage-600 text-white px-6 py-2.5 rounded-full font-medium transition-all shadow-md hover:shadow-lg transform hover:-translate-y-0.5">
+                        Termin vereinbaren
+                    </button>
+                </div>
+
+                <!-- Mobile Menu Button -->
+                <div class="md:hidden flex items-center">
+                    <button id="mobile-menu-btn" class="text-gray-600 hover:text-sage-600 focus:outline-none">
+                        <i data-lucide="menu" class="w-8 h-8"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Mobile Menu -->
+        <div id="mobile-menu" class="hidden md:hidden bg-white border-t border-gray-100 absolute w-full">
+            <div class="px-4 pt-2 pb-6 space-y-2 shadow-lg">
+                <button onclick="navigateTo('leistungen-detail')" class="block w-full text-left px-3 py-3 rounded-md text-base font-medium text-gray-700 hover:text-sage-600 hover:bg-sage-50">Leistungen</button>
+                <button onclick="navigateTo('ueber-uns-detail')" class="block w-full text-left px-3 py-3 rounded-md text-base font-medium text-gray-700 hover:text-sage-600 hover:bg-sage-50">Über uns</button>
+                <button onclick="navigateTo('home', 'kontakt')" class="block w-full text-left px-3 py-3 rounded-md text-base font-medium text-gray-700 hover:text-sage-600 hover:bg-sage-50">Kontakt</button>
+                <button onclick="navigateTo('karriere')" class="block w-full text-left px-3 py-3 rounded-md text-base font-medium text-gray-700 hover:text-sage-600 hover:bg-sage-50">Karriere</button>
+                <button onclick="navigateTo('home', 'kontakt')" class="block w-full mt-4 text-center bg-sage-500 text-white px-4 py-3 rounded-lg font-medium">Termin vereinbaren</button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- MAIN HOME PAGE CONTENT -->
+    <main id="page-home" class="page-content active flex-grow">
+        <!-- Hero Section -->
+        <section class="relative pt-32 pb-20 lg:pt-48 lg:pb-32 overflow-hidden">
+            <div class="absolute inset-0 z-0">
+                <img src="https://images.unsplash.com/photo-1571019614242-c5c5dee9f50b?ixlib=rb-4.0.3&auto=format&fit=crop&w=2070&q=80" alt="Physiotherapie" class="w-full h-full object-cover object-center opacity-20">
+                <div class="absolute inset-0 bg-gradient-to-b from-sand-50/80 via-sand-50/50 to-sand-50"></div>
+            </div>
+
+            <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+                <div class="max-w-3xl mx-auto">
+                    <span class="inline-block py-1 px-3 rounded-full bg-sage-100 text-sage-700 text-sm font-semibold tracking-wide mb-6 fade-in-up">
+                        Willkommen bei MusterFit
+                    </span>
+                    <h1 class="text-4xl md:text-5xl lg:text-6xl font-display font-bold text-gray-900 mb-6 leading-tight fade-in-up delay-100">
+                        Ihre Gesundheit in <span class="text-sage-500">besten Händen</span>
+                    </h1>
+                    <p class="text-lg md:text-xl text-gray-600 mb-10 leading-relaxed fade-in-up delay-200">
+                        Individuelle Physiotherapie und Krankengymnastik in persönlicher Atmosphäre. Wir unterstützen Sie auf Ihrem Weg zu mehr Beweglichkeit und Wohlbefinden.
+                    </p>
+                    <div class="flex flex-col sm:flex-row gap-4 justify-center fade-in-up delay-300">
+                        <button onclick="navigateTo('home', 'kontakt')" class="bg-sage-500 hover:bg-sage-600 text-white px-8 py-4 rounded-full font-medium text-lg transition-all shadow-lg hover:shadow-xl hover:-translate-y-1 flex items-center justify-center gap-2">
+                            <span>Termin vereinbaren</span>
+                            <i data-lucide="phone" class="w-5 h-5"></i>
+                        </button>
+                        <button onclick="navigateTo('leistungen-detail')" class="bg-white hover:bg-gray-50 text-sage-700 border border-sage-200 px-8 py-4 rounded-full font-medium text-lg transition-all shadow-sm hover:shadow-md flex items-center justify-center gap-2">
+                            <span>Alle Leistungen</span>
+                            <i data-lucide="arrow-right" class="w-5 h-5"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Öffnungszeiten Section -->
+        <section id="oeffnungszeiten" class="py-16 bg-sage-50 relative scroll-mt-28">
+            <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="bg-white rounded-3xl shadow-lg border border-sage-100 overflow-hidden">
+                    <div class="grid grid-cols-1 md:grid-cols-2">
+                        <div class="p-8 md:p-12 bg-sage-500 text-white flex flex-col justify-center">
+                            <div class="flex items-center gap-3 mb-4">
+                                <div class="p-2 bg-white/20 rounded-lg">
+                                    <i data-lucide="clock" class="w-6 h-6 text-white"></i>
+                                </div>
+                                <h3 class="text-2xl font-display font-bold">Öffnungszeiten</h3>
+                            </div>
+                            <p class="text-sage-100 mb-6">
+                                Wir sind für Sie da. Vereinbaren Sie bitte vorab telefonisch einen Termin, um Wartezeiten zu vermeiden.
+                            </p>
+                            <div class="flex items-center gap-2 text-sm font-medium bg-sage-600/50 p-3 rounded-lg w-fit">
+                                <i data-lucide="info" class="w-4 h-4"></i>
+                                <span>Termine nach Vereinbarung</span>
+                            </div>
+                        </div>
+                        <div class="p-8 md:p-12">
+                            <ul class="space-y-4">
+                                <li class="flex justify-between items-center border-b border-gray-100 pb-2">
+                                    <span class="font-medium text-gray-900">Montag</span>
+                                    <span class="text-gray-600">07:00 – 18:00</span>
+                                </li>
+                                <li class="flex justify-between items-center border-b border-gray-100 pb-2">
+                                    <span class="font-medium text-gray-900">Dienstag</span>
+                                    <span class="text-gray-600">07:00 – 18:00</span>
+                                </li>
+                                <li class="flex justify-between items-center border-b border-gray-100 pb-2">
+                                    <span class="font-medium text-gray-900">Mittwoch</span>
+                                    <span class="text-gray-600">07:00 – 18:00</span>
+                                </li>
+                                <li class="flex justify-between items-center border-b border-gray-100 pb-2">
+                                    <span class="font-medium text-gray-900">Donnerstag</span>
+                                    <span class="text-gray-600">07:00 – 18:00</span>
+                                </li>
+                                <li class="flex justify-between items-center border-b border-gray-100 pb-2">
+                                    <span class="font-medium text-gray-900">Freitag</span>
+                                    <span class="text-gray-600">07:00 – 18:00</span>
+                                </li>
+                                <li class="flex justify-between items-center pt-1 text-gray-400">
+                                    <span>Samstag</span>
+                                    <span>Geschlossen</span>
+                                </li>
+                                <li class="flex justify-between items-center text-gray-400">
+                                    <span>Sonntag</span>
+                                    <span>Geschlossen</span>
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Leistungen Vorschau -->
+        <section id="leistungen" class="py-20 bg-white relative scroll-mt-28">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center mb-16">
+                    <h2 class="text-sage-600 font-semibold tracking-wide uppercase text-sm mb-2">Unser Angebot</h2>
+                    <h3 class="text-3xl md:text-4xl font-display font-bold text-gray-900">Therapieangebot (Auszug)</h3>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                    <div class="group bg-sand-50 rounded-2xl p-8 hover:bg-white border border-transparent hover:border-sage-100 hover:shadow-xl transition-all duration-300 transform hover:-translate-y-2 cursor-pointer" onclick="navigateTo('leistungen-detail')">
+                        <div class="w-14 h-14 bg-white rounded-xl shadow-sm flex items-center justify-center text-sage-500 mb-6 group-hover:bg-sage-500 group-hover:text-white transition-colors">
+                            <i data-lucide="activity" class="w-8 h-8"></i>
+                        </div>
+                        <h4 class="text-xl font-bold text-gray-900 mb-3 font-display">Krankengymnastik</h4>
+                        <p class="text-gray-600 leading-relaxed">
+                            Gezielte Übungen zur Verbesserung der Bewegungs- und Funktionsfähigkeit des Körpers.
+                        </p>
+                    </div>
+
+                    <div class="group bg-sand-50 rounded-2xl p-8 hover:bg-white border border-transparent hover:border-sage-100 hover:shadow-xl transition-all duration-300 transform hover:-translate-y-2 cursor-pointer" onclick="navigateTo('leistungen-detail')">
+                        <div class="w-14 h-14 bg-white rounded-xl shadow-sm flex items-center justify-center text-sage-500 mb-6 group-hover:bg-sage-500 group-hover:text-white transition-colors">
+                            <i data-lucide="hand" class="w-8 h-8"></i>
+                        </div>
+                        <h4 class="text-xl font-bold text-gray-900 mb-3 font-display">Manuelle Therapie</h4>
+                        <p class="text-gray-600 leading-relaxed">
+                            Spezielle Handgrifftechniken zur Untersuchung und Behandlung von Funktionsstörungen.
+                        </p>
+                    </div>
+
+                    <div class="group bg-sand-50 rounded-2xl p-8 hover:bg-white border border-transparent hover:border-sage-100 hover:shadow-xl transition-all duration-300 transform hover:-translate-y-2 cursor-pointer" onclick="navigateTo('leistungen-detail')">
+                        <div class="w-14 h-14 bg-white rounded-xl shadow-sm flex items-center justify-center text-sage-500 mb-6 group-hover:bg-sage-500 group-hover:text-white transition-colors">
+                            <i data-lucide="heart" class="w-8 h-8"></i>
+                        </div>
+                        <h4 class="text-xl font-bold text-gray-900 mb-3 font-display">Alle Leistungen</h4>
+                        <p class="text-gray-600 leading-relaxed">
+                            Erfahren Sie mehr über Lymphdrainage, CMD-Therapie, Massage und neurologische Behandlungen.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Kontakt Section -->
+        <section id="kontakt" class="py-20 bg-white scroll-mt-28">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center mb-12">
+                    <h2 class="text-sage-600 font-semibold tracking-wide uppercase text-sm mb-2">Kontakt</h2>
+                    <h3 class="text-3xl font-display font-bold text-gray-900">So erreichen Sie uns</h3>
+                    <p class="mt-4 text-gray-600 max-w-2xl mx-auto">
+                        Wir bitten um telefonische Terminvereinbarung.
+                    </p>
+                </div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 items-stretch">
+                    <div class="bg-sage-50 rounded-3xl p-10 flex flex-col items-center text-center hover:shadow-xl transition-shadow duration-300 border border-sage-100">
+                        <div class="bg-white p-4 rounded-full shadow-sm mb-6 text-sage-500">
+                            <i data-lucide="phone" class="w-10 h-10"></i>
+                        </div>
+                        <h4 class="text-2xl font-bold text-gray-900 mb-3 font-display">Telefonisch</h4>
+                        <div class="bg-white rounded-xl p-6 w-full mb-6 shadow-sm">
+                             <p class="text-sm text-sage-600 uppercase font-bold tracking-wider mb-2">Sprechzeiten</p>
+                             <p class="text-gray-800 font-medium">Mo - Fr: Termine nach Vereinbarung</p>
+                        </div>
+                        <div class="w-full bg-sage-500 text-white font-bold py-4 rounded-xl shadow-md flex items-center justify-center gap-2 cursor-default">
+                            <i data-lucide="phone-call" class="w-5 h-5"></i>
+                            030 / 123 456 78
+                        </div>
+                    </div>
+
+                    <div class="bg-sand-100 rounded-3xl p-10 flex flex-col items-center text-center hover:shadow-xl transition-shadow duration-300 border border-sand-200">
+                        <div class="bg-white p-4 rounded-full shadow-sm mb-6 text-sage-500">
+                            <i data-lucide="mail" class="w-10 h-10"></i>
+                        </div>
+                        <h4 class="text-2xl font-bold text-gray-900 mb-3 font-display">Per E-Mail</h4>
+                        <div class="bg-white rounded-xl p-6 w-full mb-6 shadow-sm">
+                             <p class="text-sm text-sage-600 uppercase font-bold tracking-wider mb-2">E-Mail Adresse</p>
+                             <span class="text-gray-800 font-medium">info@musterfit.de</span>
+                        </div>
+                        <div class="bg-white rounded-xl p-6 w-full shadow-sm">
+                             <p class="text-sm text-sage-600 uppercase font-bold tracking-wider mb-2">Standort</p>
+                             <p class="text-gray-800 font-medium">Musterstraße 123, 10115 Berlin</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Google Maps Embed -->
+                <div class="mt-12 bg-sand-50 rounded-3xl p-4 sm:p-8 border border-sand-200">
+                    <div class="flex flex-col lg:flex-row gap-8 items-center">
+                        <div class="w-full lg:w-1/3 text-left">
+                            <h4 class="text-2xl font-bold text-gray-900 mb-4 font-display">Anfahrt</h4>
+                            <p class="text-gray-600 mb-6">Besuchen Sie uns in unserer modernen Praxis im Herzen von Berlin. Parkplätze finden Sie in der unmittelbaren Umgebung.</p>
+                            <a href="https://maps.google.com/?q=Musterstraße+123,+10115+Berlin" target="_blank" rel="noopener noreferrer" class="bg-white hover:bg-gray-50 border border-sage-200 text-sage-600 px-6 py-3 justify-center rounded-xl font-medium transition-colors inline-flex items-center gap-2 shadow-sm hover:shadow text-center w-full sm:w-auto">
+                                <i data-lucide="map-pin" class="w-5 h-5"></i>
+                                Routenplaner öffnen
+                            </a>
+                        </div>
+                        <div class="w-full lg:w-2/3 h-[350px] rounded-2xl overflow-hidden shadow-inner">
+                            <iframe 
+                                src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2427.7058950808266!2d13.385499276587018!3d52.53120613619559!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x47a851eb3397d519%3A0x5a1f6a15db4eb75e!2sBerlin%20Hauptbahnhof!5e0!3m2!1sde!2sde!4v171800000000!5m2!1sde!2sde" 
+                                width="100%" 
+                                height="100%" 
+                                style="border:0;" 
+                                allowfullscreen="" 
+                                loading="lazy" 
+                                referrerpolicy="no-referrer-when-downgrade">
+                            </iframe>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Team Section -->
+        <section id="team" class="py-20 bg-sage-50 relative scroll-mt-28">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center mb-16">
+                    <h2 class="text-sage-600 font-semibold tracking-wide uppercase text-sm mb-2">Unser Team</h2>
+                    <h3 class="text-3xl md:text-4xl font-display font-bold text-gray-900">Wir sind für Sie da</h3>
+                </div>
+                
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+                    <!-- Platzhalter Bild 1 -->
+                    <div class="bg-white rounded-2xl overflow-hidden shadow-sm hover:shadow-md transition-shadow">
+                        <div class="bg-gray-200">
+                            <!-- TODO: EIGENES BILD HIER EINFÜGEN -->
+                            <div class="w-full h-72 bg-gray-200 flex flex-col items-center justify-center text-gray-400">
+                                <i data-lucide="image" class="w-10 h-10 mb-2"></i>
+                                <span class="text-sm">Bild hier einfügen</span>
+                            </div>
+                        </div>
+                        <div class="p-6 text-center">
+                            <h4 class="text-xl font-bold text-gray-900 font-display">Max Mustermann</h4>
+                            <p class="text-sage-600 text-sm font-medium mt-1">Inhaber & Physiotherapeut</p>
+                        </div>
+                    </div>
+                    <!-- Platzhalter Bild 2 -->
+                    <div class="bg-white rounded-2xl overflow-hidden shadow-sm hover:shadow-md transition-shadow">
+                        <div class="bg-gray-200">
+                            <!-- TODO: EIGENES BILD HIER EINFÜGEN -->
+                            <img src="https://images.unsplash.com/photo-1594824406967-1ba366fb8165?w=800&auto=format&fit=crop&q=60" alt="Anna Müller" class="w-full h-72 object-cover">
+                        </div>
+                        <div class="p-6 text-center">
+                            <h4 class="text-xl font-bold text-gray-900 font-display">Anna Müller</h4>
+                            <p class="text-sage-600 text-sm font-medium mt-1">Physiotherapeutin</p>
+                        </div>
+                    </div>
+                    <!-- Platzhalter Bild 3 -->
+                    <div class="bg-white rounded-2xl overflow-hidden shadow-sm hover:shadow-md transition-shadow">
+                        <div class="bg-gray-200">
+                            <!-- TODO: EIGENES BILD HIER EINFÜGEN -->
+                            <div class="w-full h-72 bg-gray-200 flex flex-col items-center justify-center text-gray-400">
+                                <i data-lucide="image" class="w-10 h-10 mb-2"></i>
+                                <span class="text-sm">Bild hier einfügen</span>
+                            </div>
+                        </div>
+                        <div class="p-6 text-center">
+                            <h4 class="text-xl font-bold text-gray-900 font-display">Julia Schmidt</h4>
+                            <p class="text-sage-600 text-sm font-medium mt-1">Empfang & Assistenz</p>
+                        </div>
+                    </div>
+                     <!-- Platzhalter Bild 4 -->
+                    <div class="bg-white rounded-2xl overflow-hidden shadow-sm hover:shadow-md transition-shadow">
+                        <div class="bg-gray-200">
+                            <!-- TODO: EIGENES BILD HIER EINFÜGEN -->
+                            <div class="w-full h-72 bg-gray-200 flex flex-col items-center justify-center text-gray-400">
+                                <i data-lucide="image" class="w-10 h-10 mb-2"></i>
+                                <span class="text-sm">Bild hier einfügen</span>
+                            </div>
+                        </div>
+                        <div class="p-6 text-center">
+                            <h4 class="text-xl font-bold text-gray-900 font-display">Felix Becker</h4>
+                            <p class="text-sage-600 text-sm font-medium mt-1">Auszubildender</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- PAGE: LEISTUNGEN DETAIL -->
+    <main id="page-leistungen-detail" class="page-content pt-32 pb-20 flex-grow">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <span class="inline-block py-1 px-3 rounded-full bg-sage-100 text-sage-700 text-sm font-semibold tracking-wide mb-4">Umfassendes Angebot</span>
+                <h1 class="text-3xl md:text-5xl font-display font-bold text-gray-900 mb-6">Unsere Leistungen im Überblick</h1>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 mb-16">
+                <div class="bg-white rounded-2xl p-8 border border-gray-100 shadow-sm">
+                    <div class="w-12 h-12 bg-sage-50 rounded-xl flex items-center justify-center text-sage-500 mb-6"><i data-lucide="hand" class="w-7 h-7"></i></div>
+                    <h3 class="text-xl font-bold text-gray-900 mb-3 font-display">Manuelle Therapie</h3>
+                    <p class="text-gray-600 leading-relaxed text-sm">Gezielte Handgriffe und Mobilisationstechniken zur Behandlung von Gelenk- und Wirbelsäulenbeschwerden.</p>
+                </div>
+                <div class="bg-white rounded-2xl p-8 border border-gray-100 shadow-sm">
+                    <div class="w-12 h-12 bg-sage-50 rounded-xl flex items-center justify-center text-sage-500 mb-6"><i data-lucide="activity" class="w-7 h-7"></i></div>
+                    <h3 class="text-xl font-bold text-gray-900 mb-3 font-display">Krankengymnastik</h3>
+                    <p class="text-gray-600 leading-relaxed text-sm">Individuell angepasste Übungen zur Stärkung der Muskulatur und Förderung der Beweglichkeit.</p>
+                </div>
+                <div class="bg-white rounded-2xl p-8 border border-gray-100 shadow-sm">
+                    <div class="w-12 h-12 bg-sage-50 rounded-xl flex items-center justify-center text-sage-500 mb-6"><i data-lucide="droplets" class="w-7 h-7"></i></div>
+                    <h3 class="text-xl font-bold text-gray-900 mb-3 font-display">Manuelle Lymphdrainage</h3>
+                    <p class="text-gray-600 leading-relaxed text-sm">Sanfte Massagetechnik zur Entstauung des Gewebes und Förderung des Lymphflusses.</p>
+                </div>
+                <div class="bg-white rounded-2xl p-8 border border-gray-100 shadow-sm">
+                    <div class="w-12 h-12 bg-sage-50 rounded-xl flex items-center justify-center text-sage-500 mb-6"><i data-lucide="smile" class="w-7 h-7"></i></div>
+                    <h3 class="text-xl font-bold text-gray-900 mb-3 font-display">CMD-Therapie</h3>
+                    <p class="text-gray-600 leading-relaxed text-sm">Spezialisierte Behandlung von Kiefergelenksbeschwerden und craniomandibulären Dysfunktionen.</p>
+                </div>
+                <div class="bg-white rounded-2xl p-8 border border-gray-100 shadow-sm">
+                    <div class="w-12 h-12 bg-sage-50 rounded-xl flex items-center justify-center text-sage-500 mb-6"><i data-lucide="brain-circuit" class="w-7 h-7"></i></div>
+                    <h3 class="text-xl font-bold text-gray-900 mb-3 font-display">KG Neuro (Bobath/PNF)</h3>
+                    <p class="text-gray-600 leading-relaxed text-sm">Rehabilitation nach neurologischen Erkrankungen wie Schlaganfall, MS oder Parkinson.</p>
+                </div>
+                <div class="bg-white rounded-2xl p-8 border border-gray-100 shadow-sm">
+                    <div class="w-12 h-12 bg-sage-50 rounded-xl flex items-center justify-center text-sage-500 mb-6"><i data-lucide="heart-handshake" class="w-7 h-7"></i></div>
+                    <h3 class="text-xl font-bold text-gray-900 mb-3 font-display">Massage</h3>
+                    <p class="text-gray-600 leading-relaxed text-sm">Lockerung verspannter Muskulatur, Verbesserung der Durchblutung und Entspannung.</p>
+                </div>
+                <div class="bg-white rounded-2xl p-8 border border-gray-100 shadow-sm">
+                    <div class="w-12 h-12 bg-sage-50 rounded-xl flex items-center justify-center text-sage-500 mb-6"><i data-lucide="thermometer-sun" class="w-7 h-7"></i></div>
+                    <h3 class="text-xl font-bold text-gray-900 mb-3 font-display">Wärmetherapie</h3>
+                    <p class="text-gray-600 leading-relaxed text-sm">Anwendungen mit Fango oder Heißluft zur Schmerzlinderung und Muskelentspannung.</p>
+                </div>
+                <div class="bg-white rounded-2xl p-8 border border-gray-100 shadow-sm">
+                    <div class="w-12 h-12 bg-sage-50 rounded-xl flex items-center justify-center text-sage-500 mb-6"><i data-lucide="zap" class="w-7 h-7"></i></div>
+                    <h3 class="text-xl font-bold text-gray-900 mb-3 font-display">Elektrotherapie</h3>
+                    <p class="text-gray-600 leading-relaxed text-sm">Einsatz von elektrischen Reizen zur Schmerzlinderung und Muskelstimulation.</p>
+                </div>
+            </div>
+
+            <div class="bg-sage-50 rounded-3xl p-8 md:p-12 text-center border border-sage-100">
+                <h3 class="text-2xl md:text-3xl font-display font-bold text-gray-900 mb-4">Ihr persönlicher Therapieplan</h3>
+                <p class="text-gray-600 mb-8 max-w-2xl mx-auto">Vereinbaren Sie gerne einen Termin, um mehr über unsere Leistungen zu erfahren. Wir freuen uns darauf, Sie zu begleiten!</p>
+                <div class="flex flex-col sm:flex-row gap-4 justify-center">
+                    <button onclick="navigateTo('home', 'kontakt')" class="bg-sage-500 hover:bg-sage-600 text-white px-8 py-4 rounded-full font-medium shadow-lg">Termin vereinbaren</button>
+                    <button onclick="navigateTo('home')" class="bg-white text-sage-700 border border-sage-200 px-8 py-4 rounded-full font-medium shadow-sm">Zurück zur Startseite</button>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- PAGE: ÜBER UNS DETAIL -->
+    <main id="page-ueber-uns-detail" class="page-content pt-32 pb-20 flex-grow bg-sage-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <span class="inline-block py-1 px-3 rounded-full bg-sage-100 text-sage-700 text-sm font-semibold tracking-wide mb-4">Das Team</span>
+                <h1 class="text-3xl md:text-5xl font-display font-bold text-gray-900 mb-6">Über unsere Praxis</h1>
+            </div>
+
+            <div class="flex flex-col lg:flex-row items-center gap-12 lg:gap-20 bg-white rounded-3xl p-8 md:p-12 shadow-lg border border-sage-100">
+                <div class="w-full lg:w-1/2 relative">
+                    <img src="https://images.unsplash.com/photo-1666214277657-e65a58406f52?ixlib=rb-4.0.3&auto=format&fit=crop&w=1770&q=80" alt="Praxis Team" class="relative rounded-2xl shadow-lg w-full object-cover h-[500px]">
+                </div>
+                <div class="w-full lg:w-1/2">
+                    <h2 class="text-2xl font-display font-bold text-gray-900 mb-6">Willkommen bei MusterFit</h2>
+                    <p class="text-gray-600 mb-6 leading-relaxed">Wir legen großen Wert auf eine persönliche und fachkundige Behandlung. Unser Ziel ist es, Ihre Beschwerden nachhaltig zu lindern und Ihre Mobilität wiederherzustellen.</p>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-8">
+                        <div class="flex items-center gap-3"><i data-lucide="check-circle-2" class="text-sage-500 w-5 h-5"></i><span class="text-gray-700 font-medium">Erfahrenes Team</span></div>
+                        <div class="flex items-center gap-3"><i data-lucide="check-circle-2" class="text-sage-500 w-5 h-5"></i><span class="text-gray-700 font-medium">Alle Kassen</span></div>
+                        <div class="flex items-center gap-3"><i data-lucide="check-circle-2" class="text-sage-500 w-5 h-5"></i><span class="text-gray-700 font-medium">Persönlich</span></div>
+                        <div class="flex items-center gap-3"><i data-lucide="check-circle-2" class="text-sage-500 w-5 h-5"></i><span class="text-gray-700 font-medium">Barrierefrei</span></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Team Section Über uns -->
+            <div class="text-center mb-16 mt-20">
+                <h2 class="text-3xl font-display font-bold text-gray-900 mb-6">Lernen Sie unser Team kennen</h2>
+                <p class="text-gray-600 max-w-2xl mx-auto">Regelmäßige Fortbildungen und Spezialisierungen ermöglichen es uns, Ihnen Therapien auf dem aktuellsten Stand der Medizin anzubieten.</p>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+                <!-- Platzhalter Bild 1 -->
+                <div class="bg-white rounded-2xl overflow-hidden shadow-sm hover:shadow-md transition-shadow">
+                    <div class="bg-gray-200">
+                        <!-- TODO: EIGENES BILD HIER EINFÜGEN -->
+                        <div class="w-full h-72 bg-gray-200 flex flex-col items-center justify-center text-gray-400">
+                            <i data-lucide="image" class="w-10 h-10 mb-2"></i>
+                            <span class="text-sm">Bild hier einfügen</span>
+                        </div>
+                    </div>
+                    <div class="p-6 text-center">
+                        <h4 class="text-xl font-bold text-gray-900 font-display">Max Mustermann</h4>
+                        <p class="text-sage-600 text-sm font-medium mt-1">Inhaber & Physiotherapeut</p>
+                    </div>
+                </div>
+                <!-- Platzhalter Bild 2 -->
+                <div class="bg-white rounded-2xl overflow-hidden shadow-sm hover:shadow-md transition-shadow">
+                    <div class="bg-gray-200">
+                        <!-- TODO: EIGENES BILD HIER EINFÜGEN -->
+                        <img src="https://images.unsplash.com/photo-1594824406967-1ba366fb8165?w=800&auto=format&fit=crop&q=60" alt="Anna Müller" class="w-full h-72 object-cover">
+                    </div>
+                    <div class="p-6 text-center">
+                        <h4 class="text-xl font-bold text-gray-900 font-display">Anna Müller</h4>
+                        <p class="text-sage-600 text-sm font-medium mt-1">Physiotherapeutin</p>
+                    </div>
+                </div>
+                <!-- Platzhalter Bild 3 -->
+                <div class="bg-white rounded-2xl overflow-hidden shadow-sm hover:shadow-md transition-shadow">
+                    <div class="bg-gray-200">
+                        <!-- TODO: EIGENES BILD HIER EINFÜGEN -->
+                        <div class="w-full h-72 bg-gray-200 flex flex-col items-center justify-center text-gray-400">
+                            <i data-lucide="image" class="w-10 h-10 mb-2"></i>
+                            <span class="text-sm">Bild hier einfügen</span>
+                        </div>
+                    </div>
+                    <div class="p-6 text-center">
+                        <h4 class="text-xl font-bold text-gray-900 font-display">Julia Schmidt</h4>
+                        <p class="text-sage-600 text-sm font-medium mt-1">Empfang & Assistenz</p>
+                    </div>
+                </div>
+                 <!-- Platzhalter Bild 4 -->
+                <div class="bg-white rounded-2xl overflow-hidden shadow-sm hover:shadow-md transition-shadow">
+                    <div class="bg-gray-200">
+                        <!-- TODO: EIGENES BILD HIER EINFÜGEN -->
+                        <div class="w-full h-72 bg-gray-200 flex flex-col items-center justify-center text-gray-400">
+                            <i data-lucide="image" class="w-10 h-10 mb-2"></i>
+                            <span class="text-sm">Bild hier einfügen</span>
+                        </div>
+                    </div>
+                    <div class="p-6 text-center">
+                        <h4 class="text-xl font-bold text-gray-900 font-display">Felix Becker</h4>
+                        <p class="text-sage-600 text-sm font-medium mt-1">Auszubildender</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="mt-16 text-center">
+                <button onclick="navigateTo('home', 'kontakt')" class="bg-sage-500 text-white px-8 py-3 rounded-lg font-medium shadow-md mb-6 inline-block hover:bg-sage-600 transition-colors">Kontakt aufnehmen</button>
+                <br>
+                <button onclick="navigateTo('home')" class="text-sage-600 font-medium hover:underline inline-flex items-center gap-2"><i data-lucide="arrow-left" class="w-4 h-4"></i> Zurück zur Startseite</button>
+            </div>
+        </div>
+    </main>
+
+    <!-- PAGE: IMPRESSUM -->
+    <main id="page-impressum" class="page-content pt-32 pb-20 flex-grow">
+        <div class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
+            <h1 class="text-3xl md:text-4xl font-display font-bold text-gray-900 mb-8">Impressum</h1>
+            <div class="prose prose-sage text-gray-600">
+                <h3 class="text-xl font-bold text-gray-900 mt-6 mb-2">Angaben gemäß § 5 TMG</h3>
+                <p>MusterFit Praxis<br>Max Mustermann<br>Musterstraße 123<br>10115 Berlin</p>
+                <h3 class="text-xl font-bold text-gray-900 mt-6 mb-2">Kontakt</h3>
+                <p>Telefon: 030 / 123 456 78<br>E-Mail: info@musterfit.de</p>
+            </div>
+            <div class="mt-12">
+                <button onclick="navigateTo('home')" class="text-sage-600 font-medium hover:underline flex items-center gap-2"><i data-lucide="arrow-left" class="w-4 h-4"></i> Zurück zur Startseite</button>
+            </div>
+        </div>
+    </main>
+
+    <!-- PAGE: DATENSCHUTZ -->
+    <main id="page-datenschutz" class="page-content pt-32 pb-20 flex-grow">
+        <div class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
+            <h1 class="text-3xl md:text-4xl font-display font-bold text-gray-900 mb-8">Datenschutzerklärung</h1>
+            <div class="prose prose-sage text-gray-600">
+                <p class="mb-4">Stand: 2026</p>
+                <h3 class="text-xl font-bold text-gray-900 mt-6 mb-2">1. Datenschutz auf einen Blick</h3>
+                <p class="mb-4">Wir behandeln Ihre personenbezogenen Daten vertraulich und entsprechend der gesetzlichen Datenschutzvorschriften.</p>
+                <h3 class="text-xl font-bold text-gray-900 mt-6 mb-2">Verantwortliche Stelle</h3>
+                <p class="mb-4">MusterFit Praxis<br>Max Mustermann<br>Musterstraße 123<br>10115 Berlin</p>
+            </div>
+            <div class="mt-12">
+                <button onclick="navigateTo('home')" class="text-sage-600 font-medium hover:underline flex items-center gap-2"><i data-lucide="arrow-left" class="w-4 h-4"></i> Zurück zur Startseite</button>
+            </div>
+        </div>
+    </main>
+
+    <!-- PAGE: KARRIERE -->
+    <main id="page-karriere" class="page-content pt-32 pb-20 flex-grow">
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-12">
+                <span class="inline-block py-1 px-3 rounded-full bg-sage-100 text-sage-700 text-sm font-semibold tracking-wide mb-4">Jobs & Karriere</span>
+                <h1 class="text-3xl md:text-5xl font-display font-bold text-gray-900 mb-6">Werde Teil unseres Teams</h1>
+            </div>
+
+            <div class="bg-white border border-gray-100 rounded-2xl shadow-lg p-8 mb-8">
+                <h3 class="text-2xl font-bold text-gray-900 mb-4">Physiotherapeut (m/w/d)</h3>
+                <p class="text-gray-600 mb-8">Wir suchen Verstärkung für unsere moderne Praxis.</p>
+                <div class="bg-sand-50 p-6 rounded-xl">
+                    <h4 class="font-bold text-gray-900 mb-2">Interesse geweckt?</h4>
+                    <p class="text-gray-600 mb-4">Ruf uns einfach an oder sende uns eine E-Mail.</p>
+                    <div class="bg-sage-500 text-white px-6 py-2 rounded-lg font-medium inline-flex items-center gap-2 cursor-default">
+                        <i data-lucide="phone" class="w-4 h-4"></i> 030 / 123 456 78
+                    </div>
+                </div>
+            </div>
+            <div class="mt-12 text-center">
+                <button onclick="navigateTo('home')" class="text-sage-600 font-medium hover:underline inline-flex items-center gap-2"><i data-lucide="arrow-left" class="w-4 h-4"></i> Zurück zur Startseite</button>
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-sage-900 text-sage-100 py-16 border-t border-sage-800 mt-auto">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-5 gap-8 mb-12">
+                <div class="col-span-1 md:col-span-2">
+                    <div class="flex items-center gap-2 mb-4">
+                        <i data-lucide="activity" class="text-sage-400 w-6 h-6"></i>
+                        <span class="font-display font-bold text-2xl text-white">MusterFit</span>
+                    </div>
+                    <p class="text-sage-300 max-w-sm mb-6">Ihre Partner für Gesundheit, Mobilität und ein schmerzfreies Leben.</p>
+                    <div class="flex flex-col space-y-2 text-sage-300">
+                        <span class="flex items-center gap-2"><i data-lucide="phone" class="w-4 h-4"></i> 030 / 123 456 78</span>
+                        <span class="flex items-center gap-2"><i data-lucide="mail" class="w-4 h-4"></i> info@musterfit.de</span>
+                    </div>
+                </div>
+                
+                <div>
+                    <h4 class="font-bold text-white mb-6 uppercase tracking-wider text-sm">Leistungen</h4>
+                    <ul class="space-y-3">
+                        <li><button onclick="navigateTo('leistungen-detail')" class="text-sage-300 hover:text-white transition-colors text-left">Manuelle Therapie</button></li>
+                        <li><button onclick="navigateTo('leistungen-detail')" class="text-sage-300 hover:text-white transition-colors text-left">Krankengymnastik</button></li>
+                        <li><button onclick="navigateTo('leistungen-detail')" class="text-sage-300 hover:text-white transition-colors text-left">Manuelle Lymphdrainage</button></li>
+                        <li><button onclick="navigateTo('leistungen-detail')" class="text-sage-300 hover:text-white transition-colors text-left">CMD-Therapie</button></li>
+                        <li><button onclick="navigateTo('leistungen-detail')" class="text-sage-300 hover:text-white transition-colors text-left">KG Neuro / Bobath</button></li>
+                        <li><button onclick="navigateTo('leistungen-detail')" class="text-sage-300 hover:text-white transition-colors text-left">Klassische Massage</button></li>
+                        <li><button onclick="navigateTo('leistungen-detail')" class="text-sage-300 hover:text-white transition-colors text-left">Heißluft & Fango</button></li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h4 class="font-bold text-white mb-6 uppercase tracking-wider text-sm">Praxis</h4>
+                    <ul class="space-y-3">
+                        <li><button onclick="navigateTo('ueber-uns-detail')" class="text-sage-300 hover:text-white transition-colors text-left">Über uns & Team</button></li>
+                        <li><button onclick="navigateTo('karriere')" class="text-sage-300 hover:text-white transition-colors text-left">Karriere</button></li>
+                        <li><button onclick="navigateTo('home', 'oeffnungszeiten')" class="text-sage-300 hover:text-white transition-colors text-left">Öffnungszeiten</button></li>
+                        <li><button onclick="navigateTo('home', 'kontakt')" class="text-sage-300 hover:text-white transition-colors text-left">Kontakt & Anfahrt</button></li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h4 class="font-bold text-white mb-6 uppercase tracking-wider text-sm">Rechtliches</h4>
+                    <ul class="space-y-3">
+                        <li><button onclick="navigateTo('impressum')" class="text-sage-300 hover:text-white transition-colors text-left">Impressum</button></li>
+                        <li><button onclick="navigateTo('datenschutz')" class="text-sage-300 hover:text-white transition-colors text-left">Datenschutz</button></li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="border-t border-sage-800 pt-8 flex flex-col md:flex-row justify-between items-center gap-4">
+                <p class="text-sm text-sage-400">&copy; 2026 MusterFit Praxis. Alle Rechte vorbehalten.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        const icons = {
+            'activity': '<polyline points="22 12 18 12 15 21 9 3 6 12 2 12" />',
+            'menu': '<line x1="4" x2="20" y1="12" y2="12"/><line x1="4" x2="20" y1="6" y2="6"/><line x1="4" x2="20" y1="18" y2="18"/>',
+            'phone': '<path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/>',
+            'arrow-down': '<line x1="12" y1="5" x2="12" y2="19"></line><polyline points="19 12 12 19 5 12"></polyline>',
+            'hand': '<path d="M18 11V6a2 2 0 0 0-2-2v0a2 2 0 0 0-2 2v0"/><path d="M14 10V4a2 2 0 0 0-2-2v0a2 2 0 0 0-2 2v2"/><path d="M10 10.5V6a2 2 0 0 0-2-2v0a2 2 0 0 0-2 2v8"/><path d="M18 8a2 2 0 1 1 4 0v6a8 8 0 0 1-8 8h-2c-2.8 0-4.5-.86-5.99-2.34l-3.6-3.6a2 2 0 0 1 2.83-2.82L7 15"/>',
+            'heart': '<path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z" />',
+            'check-circle-2': '<path d="M12 22c5.523 0 10-4.477 10-10S17.523 2 12 2 2 6.477 2 12s4.477 10 10 10z"/><path d="m9 12 2 2 4-4"/>',
+            'map-pin': '<path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/>',
+            'phone-call': '<path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/><path d="M14.05 2a9 9 0 0 1 8 7.94"/><path d="M14.05 6A5 5 0 0 1 18 10"/>',
+            'mail': '<rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/>',
+            'send': '<line x1="22" x2="11" y1="2" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/>',
+            'clock': '<circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/>',
+            'info': '<circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/>',
+            'arrow-right': '<line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/>',
+            'droplets': '<path d="M7 16.3c2.2 0 4-1.83 4-4.05 0-1.16-.57-2.26-1.71-3.19S7.29 6.75 7 5.3c-.29 1.45-1.14 2.8-2.29 3.76S3 11.1 3 12.25c0 2.22 1.8 4.05 4 4.05z"/><path d="M12.56 6.6A10.97 10.97 0 0 0 14 3.02c.5 2.5 2 4.9 4 6.5s3 3.5 3 5.5a6.98 6.98 0 0 1-11.91 4.97"/>',
+            'smile': '<circle cx="12" cy="12" r="10"/><path d="M8 14s1.5 2 4 2 4-2 4-2"/><line x1="9" x2="9.01" y1="9" y2="9"/><line x1="15" x2="15.01" y1="9" y2="9"/>',
+            'brain-circuit': '<path d="M12 4.5a2.5 2.5 0 0 0-4.96-.46 2.5 2.5 0 0 0-1.98 3 2.5 2.5 0 0 0-1.32 3 2.5 2.5 0 0 0-.22 3 2.5 2.5 0 0 0 2.28 4 2.5 2.5 0 0 0 2.8 2 2.5 2.5 0 0 0 3.4-2.8 2.5 2.5 0 0 0 2.8 2 2.5 2.5 0 0 0 2.28-4 2.5 2.5 0 0 0-.22-3 2.5 2.5 0 0 0-1.32-3 2.5 2.5 0 0 0-1.98-3A2.5 2.5 0 0 0 12 4.5Z"/><path d="M12 8V4"/><path d="M20 10h-3"/><path d="M4 10h3"/><path d="m15 13-3-3"/><path d="m9 13 3-3"/>',
+            'heart-handshake': '<path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/><path d="M12 5 9.04 7.96a2.17 2.17 0 0 0 0 3.08v0c.82.82 2.13.85 3 .07l2.07-1.9a2.82 2.82 0 0 1 3.79 0l2.96 2.66"/><path d="M18 15v2.25a2.75 2.75 0 0 1-5.5 0v-2.25"/><path d="M11 9l2.33 2.33a2.5 2.5 0 0 1 0 3.54l-2 2a2.5 2.5 0 0 1-3.54 0l-2-2a2.5 2.5 0 0 1 0-3.54L11 9Z"/>',
+            'thermometer-sun': '<path d="M12 9a4 4 0 0 0-2 7.5M12 3v2M6.6 18.4l-1.4 1.4M18 14h2M6 14H4M10 6a4 4 0 1 1 8 0 4 4 0 0 1-8 0M11.3 5.3L9.9 3.9M18.4 6.6l1.4-1.4M14 18v2M20 18.4l1.4 1.4M3.9 9.9 5.3 11.3"/>',
+            'zap': '<polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/>',
+            'arrow-left': '<line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/>',
+            'chevron-down': '<polyline points="6 9 12 15 18 9"></polyline>',
+            'image': '<rect width="18" height="18" x="3" y="3" rx="2" ry="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21"/>',
+            'user': '<path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle>'
+        };
+
+        const lucide = {
+            createIcons: () => {
+                document.querySelectorAll('[data-lucide]').forEach(el => {
+                    const iconName = el.getAttribute('data-lucide');
+                    if (icons[iconName]) {
+                        const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+                        svg.setAttribute('xmlns', 'http://www.w3.org/2000/svg');
+                        svg.setAttribute('width', '24');
+                        svg.setAttribute('height', '24');
+                        svg.setAttribute('viewBox', '0 0 24 24');
+                        svg.setAttribute('fill', 'none');
+                        svg.setAttribute('stroke', 'currentColor');
+                        svg.setAttribute('stroke-width', '2');
+                        svg.setAttribute('stroke-linecap', 'round');
+                        svg.setAttribute('stroke-linejoin', 'round');
+                        svg.classList.add(...el.classList);
+                        svg.innerHTML = icons[iconName];
+                        el.replaceWith(svg);
+                    }
+                });
+            }
+        };
+
+        lucide.createIcons();
+
+        function updateView(pageId, sectionId = null) {
+            // 1. Determine if we are changing pages
+            const activePage = document.querySelector('.page-content.active');
+            const targetPage = document.getElementById('page-' + pageId);
+            const isPageChange = activePage !== targetPage;
+
+            // 2. Hide all pages, show target page
+            document.querySelectorAll('.page-content').forEach(page => page.classList.remove('active'));
+            if(targetPage) targetPage.classList.add('active');
+            else document.getElementById('page-home').classList.add('active');
+
+            // 3. Close mobile menu
+            const menu = document.getElementById('mobile-menu');
+            if (!menu.classList.contains('hidden')) menu.classList.add('hidden');
+
+            // 4. Scroll Logic
+            if (sectionId) {
+                // If scrolling to a specific section (e.g. Kontakt)
+                // Use 'auto' (instant) if we just changed pages to avoid "scroll from top" animation
+                // Use 'smooth' if we are on the same page
+                const behavior = isPageChange ? 'auto' : 'smooth';
+                
+                requestAnimationFrame(() => {
+                    const section = document.getElementById(sectionId);
+                    if (section) {
+                        section.scrollIntoView({ behavior: behavior, block: 'start' });
+                    }
+                });
+            } else {
+                // If just changing pages (e.g. to Impressum), jump to top instantly
+                window.scrollTo({ top: 0, behavior: 'auto' }); 
+            }
+        }
+
+        function navigateTo(pageId, sectionId = null) {
+            updateView(pageId, sectionId);
+            let hash = pageId;
+            if (sectionId) hash += '/' + sectionId;
+            history.pushState(null, null, '#' + hash);
+        }
+
+        const btn = document.getElementById('mobile-menu-btn');
+        const menu = document.getElementById('mobile-menu');
+        btn.addEventListener('click', () => menu.classList.toggle('hidden'));
+
+        const navbar = document.getElementById('navbar');
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 20) {
+                navbar.classList.add('shadow-md');
+                navbar.classList.replace('h-20', 'h-16');
+            } else {
+                navbar.classList.remove('shadow-md');
+                navbar.classList.replace('h-16', 'h-20');
+            }
+        });
+
+        window.addEventListener('load', () => {
+            const hash = window.location.hash.substring(1);
+            if (hash) {
+                const parts = hash.split('/');
+                updateView(parts[0], parts[1] || null);
+            } else {
+                updateView('home');
+            }
+        });
+
+        window.addEventListener('popstate', () => {
+             const hash = window.location.hash.substring(1);
+             if (hash) {
+                const parts = hash.split('/');
+                updateView(parts[0], parts[1] || null);
+             } else {
+                updateView('home');
+             }
+        });
+    </script>
+</body>
+</html>
